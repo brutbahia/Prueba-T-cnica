@@ -22,3 +22,7 @@
 2026-04-28 21:16:51,703 - ERROR - Error inesperado: Constraint Error: NOT NULL constraint failed: control_cargas.id
 2026-04-28 21:17:04,065 - INFO - Iniciando proceso ETL
 2026-04-28 21:17:04,309 - INFO - Proceso completado. 47 registros cargados.
+2026-04-28 21:38:11,387 - INFO - Iniciando proceso ETL
+2026-04-28 21:38:11,697 - INFO - Proceso completado. 47 registros cargados.
+2026-04-28 21:42:19,168 - INFO - Iniciando proceso ETL
+2026-04-28 21:42:19,551 - INFO - Proceso completado. 47 registros cargados.

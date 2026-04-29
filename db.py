@@ -4,8 +4,7 @@ db.py - Módulo de base de datos con DuckDB
 import duckdb
 import logging
 from pathlib import Path
-from datetime import datetime
-from typing import Any
+from datetime import datetime, timezone, timedelta
 
 import pandas as pd
 from cryptography.fernet import Fernet
@@ -13,6 +12,9 @@ from cryptography.fernet import Fernet
 import config
 
 logger = logging.getLogger(__name__)
+
+# Zona horaria de Lima (UTC-5)
+TZ_LIMA = timezone(timedelta(hours=-5))
 
 
 def get_fernet() -> Fernet | None:
@@ -74,7 +76,7 @@ def truncar_tablas(conn: duckdb.DuckDBPyConnection) -> None:
     """Trunca las tablas para carga idempotente."""
     logger.info("Truncando tablas para carga idempotente")
     conn.execute("DELETE FROM pedidos_consolidado")
-    conn.execute("DELETE FROM control_cargas")
+    # NO truncamos control_cargas para mantener historial
 
 
 def insertar_datos(conn: duckdb.DuckDBPyConnection, df: pd.DataFrame) -> int:
@@ -111,10 +113,12 @@ def registrar_control(conn: duckdb.DuckDBPyConnection, registros: int, estado: s
     """Registra la ejecución del ETL en la tabla de control."""
     logger.info(f"Registrando control: {registros} registros, estado: {estado}")
     
+    timestamp_lima = datetime.now(TZ_LIMA)
+    
     conn.execute("""
         INSERT INTO control_cargas (timestamp, registros_cargados, estado)
         VALUES (?, ?, ?)
-    """, (datetime.now(), registros, estado))
+    """, (timestamp_lima, registros, estado))
 
 
 def obtener_datos(conn: duckdb.DuckDBPyConnection, descifrar: bool = True) -> pd.DataFrame:

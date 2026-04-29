@@ -12,3 +12,4 @@ services:
       - .env
     environment:
       - STREAMLIT_SERVER_HEADLESS=true
+      - TZ=America/Lima
